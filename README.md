@@ -6,6 +6,8 @@
 
 ![Golden hour](preview/01-golden-hour.webp)
 
+**在线试玩**：[mercuria0321.github.io/salt-and-cedar](https://mercuria0321.github.io/salt-and-cedar/)
+
 ## 运行
 
 ### Windows
