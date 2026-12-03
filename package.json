@@ -1,0 +1,18 @@
+{
+  "name": "salt-and-cedar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Salt & Cedar — a cinematic, interactive 3D seaside cottage built with procedural Three.js.",
+  "scripts": {
+    "start": "python -m http.server 5178 --bind 127.0.0.1"
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "3d",
+    "interactive",
+    "procedural",
+    "seaside"
+  ],
+  "license": "MIT"
+}

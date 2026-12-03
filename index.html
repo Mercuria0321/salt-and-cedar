@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2024" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="盐与雪松 · 一座悬崖海边新中式院落的可交互 3D 电影感场景。拖拽环顾、切换光线、点亮炉火。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Salt &amp; Cedar" />
+  <meta property="og:title" content="Salt &amp; Cedar — A Courtyard by the Tide" />
+  <meta property="og:description" content="一座悬崖海边新中式院落的可交互 3D 电影感场景。拖拽环顾、切换光线、点亮炉火。" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Salt &amp; Cedar — A Courtyard by the Tide" />
+  <meta name="twitter:description" content="一座悬崖海边新中式院落的可交互 3D 电影感场景。" />
+  <title>Salt &amp; Cedar — A Courtyard by the Tide</title>
+  <link rel="preload" href="./assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2426'/%3E%3Ccircle cx='32' cy='27' r='11' fill='%23f0b880'/%3E%3Cpath d='M10 41c8-5 14 5 22 0s14 5 22 0' stroke='%23dce6dc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 50c8-5 14 5 22 0s14 5 22 0' stroke='%23dce6dc' stroke-width='3' fill='none' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="可交互 3D 场景：落日下的悬崖海边新中式院落。使用鼠标或触摸拖拽环顾，滚轮缩放。"></canvas>
+
+    <div class="screen-fx" aria-hidden="true">
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <div class="letterbox top"></div>
+      <div class="letterbox bottom"></div>
+    </div>
+
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Salt and Cedar 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="13" r="5.4" stroke="currentColor" stroke-width="1.1" />
+            <path d="M2 22.2c3.9-2.6 7 2.2 11 0 4-2.2 6.9 2.6 11 0 2-1.3 3.6-.3 6 1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M3.5 27c3.5-2.1 6.2 1.8 9.9 0 3.7-1.8 6.2 2.1 9.9 0 1.8-1 3.2-.3 5.2.7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".5" />
+          </svg>
+        </span>
+        <span class="brand-name">SALT <i>&amp;</i> CEDAR</span>
+      </a>
+
+      <div class="top-actions">
+        <button id="sound-toggle" class="icon-button" type="button" aria-pressed="false" aria-label="开启环境声音">
+          <span class="icon" aria-hidden="true">
+            <svg class="sound-off" viewBox="0 0 24 24" fill="none">
+              <path d="M4 9.2h3.1L12 5.4v13.2L7.1 14.8H4z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+              <path d="M16.3 9.7c1.5 1.4 1.5 3.2 0 4.6M18.8 7.2c3 2.6 3 7 0 9.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity=".35" />
+            </svg>
+            <svg class="sound-on" viewBox="0 0 24 24" fill="none">
+              <path d="M4 9.2h3.1L12 5.4v13.2L7.1 14.8H4z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+              <path d="M15.7 9.4c1.7 1.5 1.7 3.7 0 5.2M18.4 6.9c3 3 3 7.2 0 10.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="button-label">Sound off</span>
+        </button>
+        <button id="fullscreen-toggle" class="icon-button" type="button" aria-label="进入全屏">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="button-label">Full screen</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="hero">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> WREN'S REST · NORTH COAST</p>
+      <h1 id="page-title">Where the tide<br /><em>comes home.</em></h1>
+      <p class="hero-note">悬崖之上，一座白墙深木的院落。等海风慢下来，<br class="wide" />等落日把潮水染成蜜糖色。</p>
+      <div class="coords" aria-label="场景坐标和时间">
+        <span>58°14′ N</span>
+        <span>07°02′ E</span>
+        <span id="coord-light">GOLDEN HOUR</span>
+      </div>
+    </main>
+
+    <div id="hotspots" class="hotspots" aria-live="polite"></div>
+
+    <aside class="side-caption" aria-hidden="true">
+      <span>DRAG TO LOOK</span>
+      <i></i>
+      <span>SCROLL TO MOVE CLOSER</span>
+    </aside>
+
+    <footer class="footer">
+      <section class="time-panel" aria-label="选择光线时间">
+        <span class="mini-label">LIGHT</span>
+        <div class="time-switch" id="time-switch" role="group" aria-label="一天中的光线">
+          <button type="button" data-time="golden" class="time-button is-active" aria-pressed="true">
+            <span class="time-glyph sun" aria-hidden="true"></span>
+            <span>Golden hour</span>
+          </button>
+          <button type="button" data-time="blue" class="time-button" aria-pressed="false">
+            <span class="time-glyph dusk" aria-hidden="true"></span>
+            <span>Blue hour</span>
+          </button>
+          <button type="button" data-time="night" class="time-button" aria-pressed="false">
+            <span class="time-glyph moon" aria-hidden="true"></span>
+            <span>Starlight</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="interaction-hint" id="interaction-hint">
+        <span class="hint-pulse" aria-hidden="true"></span>
+        <span>轻触门与炉火 · 让院子活起来</span>
+      </div>
+
+      <nav class="view-panel" aria-label="切换相机视角">
+        <span class="mini-label">VIEW</span>
+        <div class="view-switch" id="view-switch">
+          <button type="button" data-view="arrival" class="view-button is-active" aria-pressed="true">
+            <span class="view-index">01</span><span>Arrival</span>
+          </button>
+          <button type="button" data-view="porch" class="view-button" aria-pressed="false">
+            <span class="view-index">02</span><span>The porch</span>
+          </button>
+          <button type="button" data-view="tideline" class="view-button" aria-pressed="false">
+            <span class="view-index">03</span><span>Tideline</span>
+          </button>
+          <button type="button" data-view="cove" class="view-button" aria-pressed="false">
+            <span class="view-index">04</span><span>The cove</span>
+          </button>
+        </div>
+      </nav>
+    </footer>
+
+    <div id="cursor-label" class="cursor-label" aria-hidden="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div class="loader" id="loader">
+      <div class="loader-inner">
+        <p class="loader-kicker">58°14′ N <span>—</span> 07°02′ E</p>
+        <div class="loader-title">Salt <em>&amp;</em> Cedar</div>
+        <div class="loader-track"><span id="loader-bar"></span></div>
+        <p class="loader-status" id="loader-status">BUILDING THE SHORE</p>
+      </div>
+      <p class="loader-foot">A SMALL PLACE AT THE EDGE OF THE WORLD</p>
+    </div>
+
+    <div id="fallback" class="fallback" hidden>
+      <div>
+        <p class="eyebrow">WEBGL REQUIRED</p>
+        <h2>This shore needs a canvas.</h2>
+        <p id="fallback-detail">请使用支持 WebGL 2 的现代浏览器打开本页。</p>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">请启用 JavaScript 以进入 Salt &amp; Cedar 海边院落。</div>
+  </noscript>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
